@@ -1,0 +1,12 @@
+metric,value,note
+window_nt,25,sliding-window length for the G4Hunter maximum
+threshold_used,1.76,|score| at or above which a fragment is called G4Hunter-positive
+threshold_source,calibrated,calibrated = set to the target FPR against random length-matched hg19 windows; configured = overridden in config
+target_fpr,0.05,false-positive rate the calibration targets
+n_fragments_scored,4648000,distinct fragments scored
+frac_g4hunter_positive,0.320078,fraction of fragments at or above the threshold in absolute value
+frac_g_rich_plus,0.510611,"fraction with a positive signed score, i.e. the plus strand is the G-rich one"
+g4h_max_median,0.6,median signed sliding-window maximum
+spearman_slidingmax_vs_pqs,0.689977,Spearman between |sliding max| and pqsfinder score; the statistic this workflow uses
+spearman_windowmean_vs_pqs_SUPPL,0.238261,"the same for the window mean, kept as a labelled dilution control; expected far lower"
+fpr_at_literature_1.2_SUPPL,0.333477,worst-case false-positive rate of the literature 1.2 cutoff on these fragment lengths; the reason the threshold is calibrated instead

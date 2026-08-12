@@ -1,0 +1,17 @@
+metric,value,note
+norm_column,pDNA_T1_T2_sum,normalisation denominator actually used
+norm_threshold,10,"minimum count in the normalisation column, applied before RPM"
+pseudocount_mode,AUTO,"AUTO = the 0.1 quantile of each replicate's non-zero ratios, as upstream"
+n_fragments_input,6552445,fragments in the deposited count table
+n_fragments_retained,5803220,fragments surviving the normalisation filter
+frac_fragments_retained,0.885657,retained fraction; a very low value means the wrong denominator is configured
+activity_median_HepG2,-1.61155,median fragment activity (log2) in HepG2
+activity_sd_HepG2,1.71043,sd of fragment activity in HepG2
+frac_both_replicates_HepG2,0.510282,fraction of fragments with a non-zero count in every HepG2 replicate
+activity_median_K562,-2.03353,median fragment activity (log2) in K562
+activity_sd_K562,1.85577,sd of fragment activity in K562
+frac_both_replicates_K562,0.90073,fraction of fragments with a non-zero count in every K562 replicate
+activity_median_U2OS,-0.880648,median fragment activity (log2) in U2OS
+activity_sd_U2OS,1.29249,sd of fragment activity in U2OS
+frac_both_replicates_U2OS,0.426848,fraction of fragments with a non-zero count in every U2OS replicate
+arm_spearman_min,0.901855,lowest across-cell-line Spearman between the pDNA_T1_T2_sum and iPCR arms; near 1 means the denominator choice barely matters

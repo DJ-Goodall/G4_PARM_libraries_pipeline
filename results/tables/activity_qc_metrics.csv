@@ -1,0 +1,11 @@
+metric,value,note
+promoter_replicate_pearson_min,0.942773,worst promoter-level replicate Pearson across cell lines; the source study reports > 0.9. This is the load-bearing positive control for Stage A
+promoter_replicate_pearson_target,0.9,the value the source study reports
+promoter_replicate_pearson_pass,TRUE,whether the positive control passes
+promoter_replicate_pearson_HepG2,0.987214,promoter-level replicate Pearson in HepG2
+fragment_replicate_pearson_HepG2_SUPPL,0.724005,fragment-level replicate Pearson in HepG2; expected lower than promoter level because a single fragment is a much noisier measurement
+promoter_replicate_pearson_K562,0.994577,promoter-level replicate Pearson in K562
+fragment_replicate_pearson_K562_SUPPL,0.844586,fragment-level replicate Pearson in K562; expected lower than promoter level because a single fragment is a much noisier measurement
+promoter_replicate_pearson_U2OS,0.942773,promoter-level replicate Pearson in U2OS
+fragment_replicate_pearson_U2OS_SUPPL,0.44117,fragment-level replicate Pearson in U2OS; expected lower than promoter level because a single fragment is a much noisier measurement
+cross_cell_promoter_pearson_median,0.916335,median promoter-activity Pearson between cell lines. Rule 26 asks G4 effects to replicate across lines; this says how similar the lines are to begin with

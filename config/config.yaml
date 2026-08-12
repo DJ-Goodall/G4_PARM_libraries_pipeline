@@ -1,0 +1,448 @@
+# ============================================================================
+# G4_PARM_libraries_pipeline — unified configuration
+#
+# Every threshold, path and parameter used by the workflow lives here; the
+# scripts read nothing from the environment. All paths are relative to the
+# repository root (the Snakemake working directory).
+#
+# The whole workflow reproduces from ONE public download: the PARM MH4 raw
+# barcode count table (GEO GSE301246, hg19). Reference annotation is fetched by
+# `scripts/01_download_data.sh --refs`.
+#
+# Smoke test: set `promoter_subsample: 500` at the bottom of this file for a fast
+# end-to-end pass, then set it back to `null` for the real run. Sequence and PQS
+# caches are keyed on promoter count, so a smoke run cannot contaminate the full
+# cache.
+# ============================================================================
+
+# ---- Input / output locations ----------------------------------------------
+paths:
+  raw_dir:        "data/raw/GSE301246"     # the one downloaded count table
+  reference_dir:  "data/reference"         # GENCODE, FANTOM5, the authors' TSS selection
+  manifest:       "data/geo_manifest.tsv"  # written by rule 00, drives rule 01
+  cache:          "cache"
+  tables:         "results/tables"
+  figures:        "results/figures"
+  # The R interpreter every R rule runs through. null = use `Rscript` from PATH.
+  #
+  # Set an absolute path here (or, better, in config/config.local.yaml) whenever
+  # more than one R is installed. `Rscript` on PATH is NOT a stable choice: it can
+  # resolve to an R whose .libPaths() lacks the Bioconductor stack entirely, and the
+  # resulting "there is no package called 'Biostrings'" looks exactly like nothing
+  # being installed. The `preflight` rule reports which interpreter was used and
+  # stops the run if it cannot load what the scripts need. Example:
+  #   rscript: "C:/Program Files/R/R-4.5.1/bin/Rscript.exe"
+  rscript:        null
+  # G4ShapePredictor upstream clone. Required by the python rules (16, 18a, 18b)
+  # and cloned by `scripts/01_download_data.sh --refs`. If you already have a
+  # clone elsewhere, point at it with config/config.local.yaml rather than
+  # copying it.
+  g4sp_repo:      "external/G4ShapePredictor"
+
+# ---- Biology ---------------------------------------------------------------
+# hg19 is not negotiable here: the MH4 count table is deposited in hg19 and the
+# MPRA fragments are never lifted. The genome is nonetheless resolved through
+# genome_config() in scripts/_shared/helpers.R rather than hard-coded, so adding
+# a build later means adding a block below, not editing scripts.
+genome: "hg19"
+
+genomes:
+  hg19:
+    bsgenome: "BSgenome.Hsapiens.UCSC.hg19"
+    txdb:     "TxDb.Hsapiens.UCSC.hg19.knownGene"
+    std_chroms:
+      - chr1
+      - chr2
+      - chr3
+      - chr4
+      - chr5
+      - chr6
+      - chr7
+      - chr8
+      - chr9
+      - chr10
+      - chr11
+      - chr12
+      - chr13
+      - chr14
+      - chr15
+      - chr16
+      - chr17
+      - chr18
+      - chr19
+      - chr20
+      - chr21
+      - chr22
+      - chrX
+      - chrY
+
+# Cell lines to analyse. Each must have <cell>_B1 / <cell>_B2 columns in the
+# count table; rule 02 auto-discovers the replicate columns by regex and stops if
+# a configured line has none. The file also contains LNCaP, HCT116, MCF7, HEK293
+# and the HeatShock / Nutlin3a / PMA arms with their matched controls — all
+# deliberately out of scope. Nothing in this workflow may require a treatment
+# contrast to produce output.
+cell_lines:
+  - HepG2
+  - K562
+  - U2OS
+
+# Order + display + colour for every figure that facets or colours by cell line.
+cell_labels:
+  HepG2: "HepG2"
+  K562:  "K562"
+  U2OS:  "U2OS"
+cell_palette:
+  HepG2: "#1B9E77"
+  K562:  "#D95F02"
+  U2OS:  "#7570B3"
+
+# ---- Stage A: the count table ---------------------------------------------
+counts:
+  # Downloaded by rule 01; URL and expected byte size live in the manifest.
+  file: "data/raw/GSE301246/GSE301246_PARM_Training_Library_v2_MH4_raw_counts.txt.gz"
+  gse:  "GSE301246"
+  # Series-level supplementary URL. GEO masks the last three digits of the
+  # accession in the directory name (GSE301246 -> GSE301nnn).
+  url:  "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE301nnn/GSE301246/suppl/GSE301246_PARM_Training_Library_v2_MH4_raw_counts.txt.gz"
+  # Column-name patterns. Everything downstream discovers columns with these
+  # rather than hard-coding names, so a change in the deposit is caught by rule
+  # 02 instead of silently mis-read.
+  replicate_pattern: "^%s_B[0-9]+$"        # sprintf'd with the cell-line name
+  ipcr_column:       "iPCR"
+  pdna_columns:                            # the individual plasmid-input transfections
+    - "pDNA_MH04_T1"
+    - "pDNA_MH04_T2"
+  pdna_sum_column:   "pDNA_T1_T2_sum"      # precomputed T1+T2; asserted in rule 02
+
+# ---- Stage A: normalisation (rule 03) -------------------------------------
+# Mirrors vansteensellab/PARM_preprocessing_pipeline scripts/normalize_counts.py:
+#   rpm(col) = col / sum(col) * 1e6
+#   ratio    = rpm(cell_Bn) / rpm(norm_col) + Q01
+#   Q01      = 0.1 quantile of that replicate's NON-ZERO ratios  ("AUTO")
+#   activity = mean over replicates of log2(ratio)
+normalization:
+  # WHY pDNA AND NOT iPCR: the source paper's Methods write the ratio as
+  # cDNA_RPM / iPCR_RPM, but (a) normalize_counts.py takes the denominator as a
+  # parameter, (b) the authors' committed pHY3 config sets it to a pDNA column
+  # with threshold 10, (c) the Reporting Summary states exclusions as "pDNA count
+  # >= 10", and (d) decisively, iPCR counts in this file are single digits (1-15
+  # per fragment) so a >= 10 filter on iPCR would discard nearly the whole
+  # library, while the same filter on pDNA_T1_T2_sum retains most of it.
+  # See docs/decisions/normalization-denominator.md.
+  column:    "pDNA_T1_T2_sum"
+  threshold: 10                  # applied BEFORE normalisation, as upstream does
+  pseudocount: "AUTO"            # "AUTO" = 0.1 quantile of non-zero ratios; or a float
+  pseudocount_quantile: 0.1
+  # The comparison arm. Both are computed and correlated in
+  # results/tables/normalization_arm_comparison.csv so the choice above is
+  # auditable rather than asserted. Set to null to skip.
+  comparison_column: "iPCR"
+  comparison_threshold: 1        # >= 10 is unusable on iPCR; this is why
+
+# ---- Stage A: promoter annotation (rule 04) -------------------------------
+# TWO ROUTES, and the default is the authoritative one.
+#
+# source: "authors" downloads the TSS selection the study's own preprocessing
+#   pipeline ships (vansteensellab/PARM_preprocessing_pipeline,
+#   example_data/regulatory_features/tss_selection_m300_p100/chr*.bed). That is
+#   exactly 30,607 promoter windows of 401 bp named 0_<GENE>_<TRANSCRIPT>, plus
+#   29,297 EnhA enhancer regions named 1_EnhA*. Verified hg19: 99.46% of these
+#   windows contain at least one MPRA fragment, median 194 fragments per window.
+#   Using it makes promoter-level comparison with the published work exact.
+#
+# source: "reconstruct" rebuilds the selection from GENCODE + FANTOM5 as the
+#   Methods describe it. Kept for transparency, NOT as an equivalent: measured
+#   against the authors' set it yields 92,544 windows, and only 36.4% of their
+#   transcript IDs exist in GENCODE v19 at all. The study therefore used a
+#   different GENCODE release, so the reconstruction is not an independent check
+#   of their selection and its larger size says nothing about their stringency.
+#   What the cross-check DOES establish: for the 11,143 transcripts both sets
+#   know, our window geometry puts the TSS exactly where GENCODE does in 100.00%
+#   of cases — that part is a genuine regression test and it passes.
+#
+# See docs/decisions/promoter-annotation.md.
+promoters:
+  source: "authors"
+  authors_tss_base_url: "https://raw.githubusercontent.com/vansteensellab/PARM_preprocessing_pipeline/main/example_data/regulatory_features/tss_selection_m300_p100"
+  authors_tss_dir: "data/reference/tss_selection"
+  # Name-field prefixes in that BED: promoters vs EnhA enhancer regions. Rule 05
+  # reports where every fragment lands: measured 80.1% promoter, 0.2% EnhA, 19.7%
+  # neither. The EnhA panel does not explain the shortfall; off-target capture
+  # does.
+  promoter_prefix: "0_"
+  enhancer_prefix: "1_"
+  # Cross-check the reconstruction against the authors' set even when
+  # source: "authors" (needs the GENCODE and FANTOM5 files; set false to skip).
+  crosscheck_reconstruction: true
+  gencode_url:   "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_19/gencode.v19.annotation.gtf.gz"
+  gencode_local: "data/reference/gencode.v19.annotation.gtf.gz"
+  # FANTOM5 robust CAGE peaks, phase 1 + 2 combined, hg19. This is the "active in
+  # at least one cell type or tissue" filter the source study describes: the
+  # robust peak set is by construction the set of CAGE peaks detected across the
+  # FANTOM5 panel, so proximity to one is the operational form of that claim.
+  # NOTE: the `reprocessed/` tree carries only hg38 and mm10 — hg19 lives under
+  # `latest/`. Stranded BED9; the dominant TSS is in columns 7-8.
+  fantom5_url:   "https://fantom.gsc.riken.jp/5/datafiles/latest/extra/CAGE_peaks/hg19.cage_peak_phase1and2combined_coord.bed.gz"
+  fantom5_local: "data/reference/hg19.cage_peak_phase1and2combined_coord.bed.gz"
+  # A GENCODE TSS is kept if a FANTOM5 CAGE peak on the SAME strand falls within
+  # this many bp of it.
+  fantom5_max_distance: 500
+  fantom5_require_same_strand: true
+  # The promoter window, stranded, as in the source study: -300/+100 around the
+  # TSS. 401 bp total; rule 04 asserts every window is exactly this wide.
+  upstream:   300
+  downstream: 100
+  gene_types:                    # GENCODE gene_type values to consider
+    - protein_coding
+    - lincRNA
+    - antisense
+    - processed_transcript
+  expected_tss: 30607            # the source study's count, for the soft gate
+  expected_tss_tolerance: 0.10   # warn if we are more than 10% away
+  # Set true to skip the FANTOM5 activity filter (the documented fallback if the
+  # CAGE file cannot be sourced). The divergence is then reported, not hidden.
+  gencode_only_fallback: false
+
+# ---- Stage A: promoter-level activity (rule 05) ---------------------------
+# Fragment-to-promoter assignment. A fragment is assigned to a promoter when it
+# overlaps the window by at least `min_overlap_bp`; overlap is strand-AGNOSTIC
+# because the fragment's `strand` column is its cloned orientation, not a
+# genomic-strand restriction (see docs/decisions/normalization-denominator.md and
+# THIRD_PARTY.md on the SuRE column semantics).
+promoter_activity:
+  min_overlap_bp: 1
+  # A fragment overlapping two promoter windows is assigned to both; set false to
+  # assign only to the nearest TSS instead.
+  allow_multi_assignment: true
+  min_fragments_per_promoter: 3   # promoters below this are reported but flagged
+
+# ---- Stage B: sequences and background (rules 10, 11) ---------------------
+sequences:
+  # DeepG4 requires fixed-width input; 201 bp is the width its bundled model was
+  # trained at. Used for the explicit tiling in rule 15 AND for the foreground /
+  # background windows in rule 11, so the CNN comparison is like-for-like.
+  deepg4_width: 201
+  # Tiling step for rule 15's independent arm. Cost is linear in 1/step: the
+  # scanned regions total ~32 Mbp, so step 100 gives ~321k windows (a few minutes
+  # on CPU) and step 20 gives ~1.6M (over an hour, and ~5 GB of one-hot input).
+  # 100 still covers the 201 bp receptive field at 2x redundancy, which is what
+  # matters for a per-fragment maximum. Lower it only if you need finer positions.
+  deepg4_step:  100
+gc_background:
+  n:            50000     # background fragments to draw
+  seed:         2026
+  gc_bins:      20        # quantile bins for GC matching
+  pool_factor:  6         # oversample the pool this many times before matching
+  # The unmatched arm exists because aggressive GC matching is itself a candidate
+  # explanation for weak discrimination — GC drives both G4 propensity and
+  # promoter activity. Only both arms together separate the readings.
+  build_unmatched_arm: true
+
+# ---- Stage C: G4 calling (rules 12, 13, 14) ------------------------------
+pqsfinder:
+  # 47 = the "stable G4" default; in a sibling pipeline this called 27.7% of
+  # promoters positive with a median of 1 hit each. Lower finds more imperfect
+  # G4s (20 is the other sibling's setting). Swept by `min_score_grid`.
+  min_score:      47
+  min_score_grid: [20, 34, 47, 60]
+  # Deliberately NOT "*": the workflow runs pqsfinder twice per sequence, once
+  # per strand, so every hit carries an unambiguous genomic strand. "*" merges
+  # the two and makes the template/non-template call impossible.
+  strands:        ["+", "-"]
+  overlapping:    false
+  max_len:        50
+  max_bulges:     3
+  max_mismatches: 3
+  max_defects:    3
+  min_seq_length: 15      # pqsfinder cannot score anything shorter
+collapse:
+  # Keep every PQS, then greedily resolve overlapping registers score-first.
+  enabled: true
+
+g4hunter:
+  # The signed sliding-window MAX, not the window mean. A mean dilutes a ~25 nt
+  # motif across a 200-600 bp fragment: measured Spearman against pqsfinder was
+  # 0.635 for the max and 0.0004 for the mean. The sign carries the strand —
+  # reverse-complementing a sequence exactly negates the score — so there is no
+  # reverse pass.
+  window: 25
+  # null = calibrate against random length-matched hg19 windows at the FPR below
+  # and write results/tables/g4hunter_threshold_calibration.tsv. Do NOT paste a
+  # literature value (1.2/1.5) or a sibling pipeline's mm10 calibration
+  # (2.28/2.60) — both are wrong for this genome and window length.
+  threshold:      null
+  threshold_fpr:  0.05
+  calib_n:        5000
+  calib_seed:     2026
+
+# ---- Stage D: folding evidence (rules 15-18c) ----------------------------
+# v1 is SEQUENCE-BASED ONLY. Experimental G4 maps (BG4 CUT&Tag, G4-seq,
+# Chem-map) and the hg38->hg19 peak liftOver they need are deliberately out of
+# scope here -- see README "Limitations". Nothing in this file points at data
+# outside the repository.
+deepg4:
+  enabled: true
+  # reticulate reaches TensorFlow here. Must be configured BEFORE library(DeepG4).
+  reticulate_condaenv: "tf-new"
+  probability_threshold: 0.5
+  # Windows per predict() call. Keras holds the whole one-hot batch in memory at
+  # 201 x 4 floats per window, so 50000 is about 160 MB — comfortable, and large
+  # enough that graph overhead is amortised.
+  batch_size: 50000
+  # Soft gate in rule 17: below this AUROC against the GC-MATCHED background,
+  # DeepG4 is demoted to a ranking covariate and the number is printed in the
+  # figure subtitle. It never stops the workflow — pqsfinder and G4Hunter carry
+  # the primary calls. A sibling pipeline measured 0.591 on mm10; this is the
+  # first in-species application, so do not assume that number transfers.
+  min_auroc: 0.65
+  # Is sequences.deepg4_step: 100 good enough? Motif COVERAGE is complete at any
+  # step below 176 (a 25 nt motif always falls entirely inside some 201 bp window),
+  # so the only thing a coarser step costs is CENTREDNESS: a motif can sit up to
+  # 50 bp off-centre at step 100 against 10 bp at step 20. Whether that moves the
+  # per-fragment maximum is an empirical question, so rule 15 rescans a seeded
+  # subsample of regions at the finer step and reports the agreement instead of
+  # arguing about it. Costs about a minute. Set false to skip.
+  step_check: true
+  step_check_regions: 2000
+  step_check_step: 20
+  step_check_seed: 2026
+  # DeepG4 internally drops sequences whose N frequency exceeds this before
+  # predicting, and returns a SHORTER matrix. Rule 15 replicates the filter so
+  # identifiers stay row-aligned, and stops if the lengths still disagree.
+  max_n_freq: 0.1
+
+g4sp:
+  conda_env:      "g4sp"
+  model:          "RandomForest (default).pkl"
+  threshold_file: "(precision)optimized_threshold.pkl"
+  precision:      0.80
+  # Sequences are integer-encoded (A=1,T=2,C=3,G=4,N=0) and symmetrically padded
+  # to this length, replicating G4SP's own seqs_converter().
+  pad_length:     100
+  # NEVER set this true. Back-filling G4ShapePredictor's "mixed" abstentions with
+  # a pqsfinder loop-length heuristic is what produced a chimeric topology strata
+  # in a sibling pipeline: the heuristic supplied ~85% of "hybrid" and ~70% of
+  # "antiparallel" while agreeing with G4SP at Cohen's kappa = -0.0098, i.e.
+  # worse than chance. "mixed" is a stratum and stays one. Rule 16 raises an error
+  # if this is ever set true, because the back-fill is not implemented.
+  backfill_abstentions: false
+  # The pickles were written by scikit-learn 1.0.2. Unpickling under another
+  # version can succeed and still return wrong probabilities, so rule 16 asserts
+  # the version before pickle.load. Set false to downgrade that to a warning —
+  # only when you have checked the control benchmark still passes.
+  strict_sklearn_pin: true
+
+calibration:
+  controls_tsv:  "data/known_g4_controls.tsv"
+  precision_grid: [0.50, 0.60, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95]
+  # The upstream benchmark scores 8/10 on these literature controls. Below this
+  # the topology layer is not trustworthy and rule 18b warns loudly.
+  min_controls_correct: 8
+
+# ---- Stage E: fragment annotation (rule 20) -----------------------------
+annotation:
+  # Minimum fraction of a G4 that must lie inside a fragment to count as
+  # overlapping. 0 = any overlap at all.
+  min_coverage_fraction: 0.0
+
+# ---- Stage F: statistics (rules 21-26) ----------------------------------
+statistics:
+  padj_threshold: 0.05
+  correlation_method: "spearman"
+  # Within-promoter paired tests need both arms populated.
+  min_fragments_per_group: 3
+  min_promoters_for_test:  5
+  # lme4 on millions of rows is not practical; subsample stratified by promoter,
+  # keeping at least 2 fragments per promoter. null = use everything.
+  max_lmm_fragments: 500000
+  lmm_seed: 42
+  # Covariates entered in every primary model. Dropping any of these is a
+  # scientific decision, not a tuning choice — see README "Limitations".
+  covariates:
+    - gc_content
+    - fragment_length
+    - log10_pdna
+    - log10_ipcr
+    - position_relative_to_tss
+  # Fragment-length-matched sensitivity arm (G4-containing fragments are longer
+  # by detection probability alone).
+  length_matched_arm: true
+  length_match_bins: 10
+  length_match_seed: 2026
+
+dose_response:
+  gam_k: 8                 # basis dimension for the mgcv smooths
+  n_bins_binned_arm: 20    # binned-mean overlay beside the smooth
+  # mgcv on millions of rows is slow and adds nothing to a smooth: the seeded
+  # subsample below is used for the GAM only. Correlations and the top-vs-bottom
+  # decile effect size are always computed on ALL rows.
+  max_gam_rows: 300000
+
+cross_cell:
+  # Effect sizes must replicate across cell lines. With no treatment contrast in
+  # scope this carries the whole burden of showing an effect is real.
+  min_promoters_shared: 100
+
+# ---- Stage G: cloned-orientation test (rule 27) -------------------------
+orientation:
+  # A genomic interval present in the library on BOTH strands measures the same
+  # sequence with its G4 on the template strand in one copy and the non-template
+  # strand in the other, holding promoter, GC, length and abundance exactly
+  # constant. Rule 02 counts the available pairs; below this the test is dropped
+  # explicitly rather than reported weakly.
+  min_pairs: 200
+  # Require both orientations to clear the normalisation threshold.
+  require_both_arms: true
+
+# ---- Stage H: negative controls (rule 28) ------------------------------
+negative_controls:
+  n_permutations: 100
+  seed: 2026
+  # Shuffle motif_strand within promoter: the strand effect must vanish.
+  strand_swap: true
+  # Shuffle activity within promoter: the within-promoter effect must vanish.
+  # This is the null that targets the (1 | promoter_id) design directly.
+  label_permutation: true
+  # Fragments with a strongly NEGATIVE signed G4Hunter score (C-rich, i.e. G4
+  # potential on the opposite strand) as a directional comparison arm.
+  c_rich_arm: true
+
+# ---- Visualisation --------------------------------------------------------
+visualization:
+  dpi: 300
+  # Factor order / display labels / colours for the strand classes. The
+  # levels-labels-palette triple keeps ordering and colour consistent across
+  # every figure and stops a zero-row class being silently dropped.
+  g4_class_levels: ["none", "template", "nontemplate", "both"]
+  g4_class_labels:
+    none:        "No G4"
+    template:    "Template strand"
+    nontemplate: "Non-template strand"
+    both:        "Both strands"
+  g4_class_palette:
+    none:        "grey70"
+    template:    "#D95F02"
+    nontemplate: "#1B9E77"
+    both:        "#7570B3"
+  topology_levels: ["parallel", "antiparallel", "hybrid", "mixed", "no_canonical_PQS"]
+  topology_labels:
+    parallel:         "Parallel (4+0)"
+    antiparallel:     "Antiparallel (2+2)"
+    hybrid:           "Hybrid (3+1)"
+    mixed:            "Mixed / unresolved"
+    no_canonical_PQS: "No canonical PQS"
+  topology_palette:
+    parallel:         "#1B9E77"
+    antiparallel:     "#D95F02"
+    hybrid:           "#7570B3"
+    mixed:            "#E7B416"
+    no_canonical_PQS: "grey70"
+
+# ---- Dev / smoke-test knobs ----------------------------------------------
+# null = use everything. Override on the command line for a fast pass:
+#   snakemake --cores 4 --config promoter_subsample=500
+# Sequence and PQS caches are keyed on promoter count, so a smoke run cannot
+# contaminate the full cache.
+promoter_subsample: null
+promoter_subsample_seed: 42

@@ -1,0 +1,5 @@
+step,label,n_tss,detail
+1,authors' TSS selection rows,59904,tss_selection
+2,promoter rows (prefix '0_'),30607,
+3,enhancer rows (prefix '1_'),29297,carried separately
+4,windows of exactly 401 bp (-300/+100),30607,dropped 0 of other widths

@@ -1,0 +1,31 @@
+# TensorFlow environment for the DeepG4 rule (scripts/15_deepg4_predict.R).
+#
+# This env supplies ONLY TensorFlow/Keras. The DeepG4 R package itself lives in
+# your system R library (envs/install_r_packages.R installs it), and reaches
+# this env through reticulate — see `deepg4.reticulate_condaenv` in
+# config/config.yaml, which defaults to the env name below.
+#
+# Build:
+#   conda env create -f envs/tf_new.yaml
+#
+# TensorFlow is installed with pip, not conda: conda-forge has no win-64 build
+# of TensorFlow 2.13, and this mirrors the environment DeepG4 was developed
+# against (python 3.8 + TF 2.13.0 + keras 2.13.1 + numpy 1.24.3). TF 2.16+ ships
+# Keras 3, which broke the R keras package's S3 predict() dispatch on model
+# objects — hence the upper bounds. Do not relax them.
+#
+# This env is OPTIONAL. If it is missing or TensorFlow fails to load, rule 15
+# fails and the folding-propensity layer (rules 17, 25 and the 04_folding
+# figures) is lost — the G4 analysis still completes on pqsfinder + G4Hunter +
+# G4ShapePredictor, which carry the primary calls.
+name: tf-new
+channels:
+  - conda-forge
+dependencies:
+  - python=3.8
+  - pip
+  - pip:
+      - tensorflow==2.13.0
+      - keras==2.13.1
+      - numpy==1.24.3
+      - h5py==3.11.0

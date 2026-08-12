@@ -1,0 +1,7 @@
+test,cell_line,arm,n,n_reference,effect_size,effect_label,cohens_d,p_value,padj
+g4_effect_by_predicted_folding,HepG2,high,2842094,1778402,0.20580214621457335,within-promoter activity vs G4-free fragments (log2),0.1356272790006077,0,0
+g4_effect_by_predicted_folding,HepG2,low,533480,1778402,-0.02293804467574996,within-promoter activity vs G4-free fragments (log2),-0.017612027935419255,2.3531850648508227e-31,2.823822077820987e-31
+g4_effect_by_predicted_folding,K562,high,2842094,1778402,0.20541199782407088,within-promoter activity vs G4-free fragments (log2),0.12870668060325371,0,0
+g4_effect_by_predicted_folding,K562,low,533480,1778402,-0.06043642594195858,within-promoter activity vs G4-free fragments (log2),-0.04446383663153437,5.291893007600192e-223,7.937839511400288e-223
+g4_effect_by_predicted_folding,U2OS,high,2842094,1778402,0.11010796108490556,within-promoter activity vs G4-free fragments (log2),0.0911408107459005,0,0
+g4_effect_by_predicted_folding,U2OS,low,533480,1778402,-0.007466931223117243,within-promoter activity vs G4-free fragments (log2),-0.007002055098627314,0.01131020152974354,0.01131020152974354

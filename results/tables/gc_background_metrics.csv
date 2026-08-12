@@ -1,0 +1,13 @@
+metric,value,note
+window_width_bp,201,DeepG4's training width; a CNN comparison at any other width is not like-for-like
+n_foreground_windows,111962,"201 bp windows centred on a PQS, N-free and fully inside a chromosome"
+n_background_matched,18310,GC-matched background windows drawn
+n_background_unmatched,50000,unmatched arm; 0 means gc_background.build_unmatched_arm is false and the matched AUROC has no comparator
+median_gc_foreground,0.6716,GC fraction
+median_gc_matched,0.5821,GC fraction
+median_gc_unmatched,0.3980,GC fraction; the gap to the foreground is the size of the confound the matched arm removes
+gc_gap_matched,0.0896,|median GC difference| foreground vs matched; > 0.02 triggers a warning
+gc_gap_unmatched,0.2736,|median GC difference| foreground vs unmatched
+ks_statistic_matched,0.4652,Kolmogorov-Smirnov D between foreground and matched GC; smaller is a better match
+exclusion_set_used,TRUE,background windows overlapping the library's scanned regions were rejected
+seed,2026,gc_background.seed; both arms are reproducible from it

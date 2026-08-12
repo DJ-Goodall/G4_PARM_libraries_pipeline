@@ -1,0 +1,11 @@
+metric,value,note
+promoter_source,authors,"""authors"" = the study's own committed TSS selection; ""reconstruct"" = rebuilt from GENCODE + FANTOM5"
+n_promoters,30607,promoter windows in the final set
+n_enhancers,29297,EnhA enhancer regions carried alongside; they explain why ~19% of library fragments fall outside a promoter window
+window_width_bp,401,every window is exactly this wide (-300/+100 around the TSS)
+published_tss_count,30607,the source study's stated TSS count
+relative_difference_vs_published,0,(ours - published) / published; 0 means our promoter set is the published one
+n_genes,22056,distinct gene symbols represented
+frac_authors_transcripts_in_gencode_release_SUPPL,0.364067,"fraction of the authors' transcript IDs present in the configured GENCODE release; well below 1 means the study used a different release, so the reconstruction is not an independent check"
+frac_tss_position_agrees_SUPPL,1,"for transcripts in BOTH sets, fraction where our window geometry puts the TSS exactly where GENCODE does; this one SHOULD be ~1 and is a real bug if not"
+n_reconstructed_SUPPL,92544,"size of the reconstruction, for reference only"

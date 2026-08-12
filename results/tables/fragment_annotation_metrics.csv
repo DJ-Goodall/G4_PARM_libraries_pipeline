@@ -1,0 +1,14 @@
+metric,value,note
+n_pairs,5153976,"fragment-promoter pairs, the unit of analysis"
+min_coverage_fraction,0,"fraction of a motif that must lie inside a fragment to count; 1.0 = fully contained, because a G4 cut by a fragment boundary cannot fold"
+frac_pairs_with_g4,0.654946,fraction of pairs whose fragment fully contains at least one PQS
+primary_strand_frame,reporter,"g4_class is relative to the fragment's CLONED orientation, the direction transcription actually runs in the assay; g4_class_promoter is the native-locus frame"
+frame_agreement,0.781831,fraction of pairs where the reporter and promoter frames give the same class; expected near 0.5 because the library is cloned in both orientations
+n_none,1778402,pairs in g4_class 'none' (reporter frame)
+n_template,1105847,pairs in g4_class 'template' (reporter frame)
+n_nontemplate,1152103,pairs in g4_class 'nontemplate' (reporter frame)
+n_both,1117624,pairs in g4_class 'both' (reporter frame)
+median_gc_g4_none,0.502242,median GC of fragments with no contained G4
+median_gc_g4_any,0.640625,median GC of fragments containing a G4. The gap between these two is the confounder every model in Stage F must adjust for
+median_length_g4_none,261,median length of fragments with no contained G4
+median_length_g4_any,285,"median length of fragments containing a G4; longer by detection probability alone, hence the length covariate and the length-matched arm"

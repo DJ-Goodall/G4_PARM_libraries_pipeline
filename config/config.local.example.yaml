@@ -1,0 +1,47 @@
+# ---------------------------------------------------------------------------
+# Local path overlay — for running the workflow against data you already have
+# somewhere else, without copying or re-downloading it.
+#
+#   cp config/config.local.example.yaml config/config.local.yaml
+#   # edit the paths below, then:
+#   snakemake --cores 4 --configfile config/config.local.yaml
+#
+# Snakemake merges this file recursively into config/config.yaml, so you only
+# list the keys you want to change — every other setting (thresholds, cell lines,
+# window sizes) is inherited unchanged.
+#
+# config/config.local.yaml is git-ignored, so your machine-specific paths never
+# end up in a commit. Note that `snakemake --config paths.raw_dir=...` does NOT
+# work: --config only accepts top-level keys, hence this overlay file.
+#
+# The Snakefile dumps the MERGED config to config/config.effective.yaml and hands
+# every rule that path, so the overrides below reach the scripts. Read that file
+# when you need to know what the scripts actually saw.
+# ---------------------------------------------------------------------------
+
+paths:
+  # Directory holding GSE301246_PARM_Training_Library_v2_MH4_raw_counts.txt.gz.
+  raw_dir: "D:/path/to/existing/GSE301246"
+  # Directory holding the GENCODE GTF, the FANTOM5 CAGE peaks and the authors'
+  # TSS selection.
+  reference_dir: "D:/path/to/existing/reference"
+  # An existing G4ShapePredictor clone. Do not copy it — point at it.
+  # e.g. the one under Hubrecht_postdoc/Bioinformatics/Sato2025_analysis/
+  #      DeepG4_analysis/external/G4ShapePredictor
+  g4sp_repo: "D:/path/to/existing/G4ShapePredictor"
+
+counts:
+  # NOTE: `paths.raw_dir` above does not propagate into this key — the full path
+  # is stored once, so override it here too if you moved the file.
+  file: "D:/path/to/existing/GSE301246/GSE301246_PARM_Training_Library_v2_MH4_raw_counts.txt.gz"
+
+promoters:
+  gencode_local: "D:/path/to/existing/reference/gencode.v19.annotation.gtf.gz"
+  fantom5_local: "D:/path/to/existing/reference/hg19_CAGE_peaks_phase1and2.bed.gz"
+
+# The most useful override on a machine with more than one R installed. `Rscript`
+# on PATH is not a stable choice of interpreter, and an R resolving to a different
+# library silently lacks the whole Bioconductor stack. The `preflight` rule reports
+# which R was used; pin the right one here.
+paths:
+  rscript: "C:/Program Files/R/R-4.5.1/bin/Rscript.exe"

@@ -1,0 +1,39 @@
+=== R interpreter ===
+R version:    4.5.1
+R.home():     C:/PROGRA~1/R/R-45~1.1
+executable:   C:/PROGRA~1/R/R-45~1.1/bin/x64/Rscript
+R_LIBS_USER:  C:\Users\Danie\AppData\Local/R/win-library/4.5
+R_LIBS:       (unset)
+library paths searched, in order:
+  C:/Users/Danie/AppData/Local/R/win-library/4.5
+  C:/Program Files/R/R-4.5.1/library
+
+=== package availability ===
+packages visible: 386
+CRAN:         26/26 present
+Bioconductor: 12/12 present
+GitHub:       1/1 present
+
+All packages present — this R can run the workflow.
+
+=== sessionInfo() ===
+R version 4.5.1 (2025-06-13 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26200)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=English_Netherlands.utf8  LC_CTYPE=English_Netherlands.utf8   
+[3] LC_MONETARY=English_Netherlands.utf8 LC_NUMERIC=C                        
+[5] LC_TIME=English_Netherlands.utf8    
+
+time zone: Europe/Amsterdam
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.5.1 tools_4.5.1   

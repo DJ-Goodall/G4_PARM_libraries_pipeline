@@ -1,0 +1,115 @@
+cff-version: 1.2.0
+title: >-
+  G4_PARM_libraries_pipeline: a Snakemake workflow for strand-resolved
+  G-quadruplex analysis of the PARM promoter MPRA
+message: >-
+  If you use this workflow, please cite it using the metadata in this file, and
+  cite the source MPRA study (Klaassen et al., GEO GSE301246) whose data it
+  analyses.
+type: software
+authors:
+  - given-names: Daniel J.
+    family-names: Goodall
+    affiliation: Hubrecht Institute, Utrecht, The Netherlands
+    orcid: "https://orcid.org/0000-0001-5942-6303"
+repository-code: "https://github.com/DJ-Goodall/G4_PARM_libraries_pipeline"
+abstract: >-
+  A single reproducible Snakemake workflow that takes the published raw barcode
+  count table of the PARM focused promoter MPRA (library MH4, GEO GSE301246,
+  hg19) and asks whether G-quadruplex-forming sequence affects autonomous
+  promoter activity, and whether the effect depends on which strand the
+  G-quadruplex lies on. Counts are normalised to plasmid input to give
+  fragment-level activity and then promoter-level activity for HepG2, K562 and
+  U2OS. Putative quadruplex sequences are called per strand with pqsfinder,
+  scored for G-richness with a signed sliding-window G4Hunter statistic, scored
+  for in vivo folding propensity with DeepG4, classified for folding topology
+  with G4ShapePredictor, and intersected with experimental G4-seq, BG4 CUT&Tag
+  and G4 Chem-map maps. Because the library tiles hundreds of overlapping
+  fragments across each promoter, the primary statistic is a within-promoter
+  mixed model that contrasts fragments carrying a template-strand, a
+  non-template-strand, both or no quadruplex while holding promoter identity
+  fixed, with GC content, fragment length, library abundance, barcode complexity
+  and position relative to the transcription start site as covariates. Effects
+  are required to replicate across three cell lines and to survive GC-matched
+  backgrounds and two permutation nulls. All parameters live in a single
+  configuration file, every stochastic step is seeded, and a standalone
+  verification harness re-derives the load-bearing numbers without the large
+  inputs.
+keywords:
+  - G-quadruplex
+  - MPRA
+  - massively parallel reporter assay
+  - promoter
+  - transcription
+  - autonomous promoter activity
+  - pqsfinder
+  - DeepG4
+  - G4ShapePredictor
+  - G4Hunter
+  - strand asymmetry
+  - Snakemake
+  - reproducible workflow
+  - hg19
+  - bioinformatics
+license: MIT
+version: 0.1.0
+date-released: "2026-08-11"
+references:
+  - type: article
+    title: >-
+      Plasticity of regulatory grammar in human promoters uncovered by
+      MPRA-trained deep learning
+    authors:
+      - name: Klaassen et al.
+    notes: >-
+      The source study. GEO accession GSE301246; this workflow consumes
+      GSE301246_PARM_Training_Library_v2_MH4_raw_counts.txt.gz (PMID 41639451).
+    url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE301246"
+  - type: software
+    title: "PARM: Promoter Activity Regulatory Model"
+    authors:
+      - name: van Steensel lab
+    url: "https://github.com/vansteensellab/PARM"
+    notes: "The model trained on these data; not executed here"
+  - type: software
+    title: "PARM preprocessing pipeline"
+    authors:
+      - name: van Steensel lab
+    url: "https://github.com/vansteensellab/PARM_preprocessing_pipeline"
+    notes: >-
+      scripts/normalize_counts.py — the count-to-Log2RPM normalisation this
+      workflow mirrors in script 03
+  - type: software
+    title: "SuRE variants pipeline"
+    authors:
+      - name: van Steensel lab
+    url: "https://github.com/vansteensellab/SuRE-variants-pipeline"
+    notes: >-
+      Documents the semantics of the iPCR, pDNA and strand columns of the count
+      table (20 nt barcodes, inverse-PCR barcode-to-fragment mapping, cloned
+      orientation). Cited for provenance; not executed here.
+  - type: software
+    title: "pqsfinder: identification of potential quadruplex-forming sequences"
+    authors:
+      - name: Hon, Martínek, Zendulka, Lexa
+    url: "https://bioconductor.org/packages/pqsfinder/"
+    notes: "Per-strand putative quadruplex sequence detection (script 12)"
+  - type: software
+    title: "DeepG4: a deep learning approach to predict active G-quadruplexes"
+    authors:
+      - given-names: Raphaël
+        family-names: Mourad
+    url: "https://github.com/raphaelmourad/DeepG4"
+    notes: "G-quadruplex folding-propensity scoring (script 15)"
+  - type: software
+    title: "G4ShapePredictor: prediction of G-quadruplex topology"
+    authors:
+      - name: Liew et al.
+    url: "https://github.com/donn-liew/G4ShapePredictor"
+    notes: "Topology classification of putative quadruplex sequences (scripts 16, 18a, 18b)"
+  - type: data
+    title: "High-throughput sequencing of DNA G-quadruplex structures in the human genome"
+    authors:
+      - name: Chambers et al.
+    notes: "GEO accession GSE63874 — G4-seq K+ and PDS maps, hg19, consumed by script 19"
+    url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE63874"

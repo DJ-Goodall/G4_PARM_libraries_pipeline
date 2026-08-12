@@ -1,0 +1,15 @@
+metric,value,note
+min_score,47,"pqsfinder score threshold; 47 = stable G4, 20 detects more imperfect ones"
+strands_scanned,"+,-",each scanned separately so every hit has an unambiguous genomic strand
+n_pqs_raw,111964,PQS called before overlapping registers are collapsed (rule 13)
+n_pqs_plus,56249,PQS on the plus strand
+n_pqs_minus,55715,PQS on the minus strand
+pct_plus,50.2385,"plus-strand percentage; near 50 for an unbiased genome-wide scan, and a value of 0 or 100 indicates the per-strand loop failed"
+n_regions_with_pqs,22165,scan regions containing at least one PQS
+frac_regions_with_pqs,0.824376,fraction of scan regions with at least one PQS
+pqs_score_median,64,median PQS score
+pqs_score_max,249,highest PQS score
+pqs_width_median,32,median PQS width (bp)
+motif_sequence_genome_agreement,1,fraction of sampled PQS whose reported sequence matches the genome at its coordinates and strand; the coordinate-mapping regression test
+motif_g_fraction_plus,0.6,median G fraction of motif_sequence on the plus strand
+motif_g_fraction_minus,0.6,"median G fraction of motif_sequence on the minus strand; must also be high because motif_sequence is stored on the motif's own strand, and a low value means rule 16 is classifying topology from the C-rich complement"

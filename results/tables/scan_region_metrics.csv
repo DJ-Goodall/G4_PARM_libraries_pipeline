@@ -1,0 +1,9 @@
+metric,value,note
+n_promoter_windows,30607,promoter windows with extracted sequence
+n_assigned_fragments,4648000,distinct fragments assigned to at least one promoter; these define the scan target
+n_scan_regions,26887,merged regions actually scanned: reduce() of the assigned fragments' extents
+scan_bp_total,32087276,total bases scanned
+scan_bp_if_per_fragment_SUPPL,1506461720,bases that would be scanned if every fragment were scanned separately; the redundancy reduce() removes
+scan_region_width_median,1213,median scan-region width (bp)
+scan_region_width_max,6060,widest scan region (bp)
+n_regions_with_N,2,scan regions containing at least one N base

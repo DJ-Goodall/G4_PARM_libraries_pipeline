@@ -1,0 +1,8 @@
+metric,value,note
+n_controls,10,literature G4s with a structurally determined topology
+n_controls_correct,8,gate is calibration.min_controls_correct = 8; below it the topology layer is exploratory only
+control_accuracy,0.800,fraction of controls reproduced at the configured precision
+gate_passed,TRUE,TRUE means the topology calls are calibrated on canonical references
+configured_precision,0.8,g4sp.precision; every topology number in this workflow is conditional on it
+best_precision_on_controls,default,"the grid point with the highest control accuracy; if it differs from the configured value, the setting is worth revisiting"
+parallel_fraction_span_SUPPL,0.846,how far the parallel fraction moves across the precision grid; > 0.25 means the composition is largely a threshold choice

@@ -1,0 +1,19 @@
+metric,value,note
+n_pqs_scored,111964,collapsed PQS with a DeepG4 probability
+n_tiles_scored,280392,201 bp tiles at step 100 — the arm that does NOT depend on pqsfinder having called anything
+n_fragments_scored,4648000,distinct fragments given a DeepG4 maximum
+median_prob_pqs,0.8716,median probability on PQS-centred windows
+median_prob_tiles,0.2960,median probability across all region tiles
+median_prob_background_matched,0.1274,median on the GC-matched background; the gap to the PQS median is what rule 17 turns into an AUROC
+median_prob_background_unmatched,0.0253,median on the unmatched background
+frac_pqs_above_threshold,0.7411,fraction of PQS at or above 0.50
+n_distinct_probabilities,93781,must be > 1; a single value is the signature of the predictions[[1]] indexing defect
+window_width_bp,201,DeepG4's training width
+tile_step_bp,100,sequences.deepg4_step; smaller is finer and linearly more expensive — 100 covers a 201 bp receptive field at 2x redundancy
+reticulate_condaenv,tf-new,the TensorFlow env bound BEFORE library(DeepG4)
+step_check_step_bp,20,the finer step the coarse tiling was validated against
+n_fragments_step_check,345091,"fragments wholly inside the sampled regions, so both steps saw all their tiles"
+step_check_pearson,0.9596,"per-fragment DeepG4 maximum, coarse step vs fine step"
+step_check_spearman,0.9725,rank agreement between the two steps; a warning fires below 0.95
+step_check_median_abs_diff,0.0144,median |coarse - fine| in probability units
+step_check_frac_calls_flipped,0.0646,fraction of fragments crossing the 0.50 threshold between the two steps — the quantity that would actually change a stratum in rule 25; a warning fires above 0.05

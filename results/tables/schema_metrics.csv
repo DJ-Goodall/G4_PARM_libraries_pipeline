@@ -1,0 +1,17 @@
+metric,value,note
+n_columns_total,34,columns in the deposited count table
+n_fragments,6552445,"rows in the count table, i.e. distinct library fragments"
+cell_lines_in_scope,"HepG2,K562,U2OS","configured cell lines, all with replicate columns present"
+n_replicates_per_cell,"HepG2=2,K562=2,U2OS=2",replicate columns discovered per cell line
+samples_out_of_scope,"LNCaP,HCT116,MCF7,HEK293,K562_HeatShock_Control,K562_HeatShock,HepG2_Nutlin3a_Control,HepG2_Nutlin3a,K562_PMA_Control,K562_PMA",sample columns present in the file but deliberately unread (other cell lines and the treatment arms)
+pdna_sum_agrees_frac,1,fraction of rows where the precomputed pDNA sum equals T1 + T2; a structural check that the right columns are configured
+fragment_length_min,89,shortest fragment (bp)
+fragment_length_median,275,median fragment length (bp)
+fragment_length_max,1000,longest fragment (bp)
+frac_outside_88_600bp,0.0076022,"fraction of fragments outside the 88-600 bp range the source study states; kept, not dropped, but the models PARM was trained on did not see them"
+norm_column,pDNA_T1_T2_sum,column used as the normalisation denominator
+norm_threshold,10,minimum count in the normalisation column
+frac_fragments_pass_filter,0.885657,fraction of fragments retained by the normalisation filter
+ipcr_median_SUPPL,6,"median iPCR count; single digits here, which is why >= 10 cannot be an iPCR filter"
+pdna_sum_median_SUPPL,67,"median pDNA sum count, for comparison with the iPCR median"
+n_both_orientations,5952,genomic intervals present in the library on both strands; the substrate for rule 27

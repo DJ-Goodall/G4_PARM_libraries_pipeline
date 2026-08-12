@@ -1,0 +1,7 @@
+test,cell_line,frame,n,effect_size,effect_label,conf_low,conf_high,p_value,padj
+within_promoter_paired_wilcoxon,HepG2,reporter,19766,0.18339395050691532,median within-promoter delta (log2 activity),0.28943370215872416,0.3203990968100308,0,0
+within_promoter_paired_ttest,HepG2,reporter,19766,0.3384482264860471,Cohen's dz of the within-promoter delta,0.36924040946583575,0.4009675590624276,0,0
+within_promoter_paired_wilcoxon,K562,reporter,19766,0.13179680568931917,median within-promoter delta (log2 activity),0.2668272767882178,0.30282181759809734,8.871769303849588e-252,8.871769303849588e-252
+within_promoter_paired_ttest,K562,reporter,19766,0.29580516802359774,Cohen's dz of the within-promoter delta,0.3624050540147782,0.39825600826206287,0,0
+within_promoter_paired_wilcoxon,U2OS,reporter,19766,0.1066777781835146,median within-promoter delta (log2 activity),0.15254864257378678,0.16979058445544085,0,0
+within_promoter_paired_ttest,U2OS,reporter,19766,0.29140254634282625,Cohen's dz of the within-promoter delta,0.1993451991847894,0.21937835363612096,0,0

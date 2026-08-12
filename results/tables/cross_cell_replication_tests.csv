@@ -1,0 +1,16 @@
+test,cell_a,cell_b,n,effect_size,effect_label,conf_low,conf_high,spearman_rho,activity_ceiling_r,p_value,padj
+promoter_effect_replication,HepG2,K562,19766,0.9186858068040218,Pearson r between per-promoter G4 effect sizes,0.9164825666333734,0.9208333251278926,0.8816081256146975,0.8110621596219857,0,0
+promoter_effect_sign_agreement,HepG2,K562,19766,0.8332996053829809,fraction of promoters where the effect has the same sign in both lines (0.5 = chance),0.8280295174666968,0.8384714622728049,NA,0.8110621596219857,5e-324,5e-324
+promoter_effect_replication,HepG2,U2OS,19766,0.8536168486349248,Pearson r between per-promoter G4 effect sizes,0.8497885677533547,0.8573550859727229,0.802537354294019,0.6057761640335366,0,0
+promoter_effect_sign_agreement,HepG2,U2OS,19766,0.7821005767479511,fraction of promoters where the effect has the same sign in both lines (0.5 = chance),0.7762789677710479,0.7878390958181932,NA,0.6057761640335366,5e-324,5e-324
+promoter_effect_replication,K562,U2OS,19766,0.8583893120947467,Pearson r between per-promoter G4 effect sizes,0.854676057654294,0.862014745963039,0.8065424158179385,0.6378057526855891,0,0
+promoter_effect_sign_agreement,K562,U2OS,19766,0.7818476171203076,fraction of promoters where the effect has the same sign in both lines (0.5 = chance),0.7760236376041144,0.7875885814369749,NA,0.6378057526855891,5e-324,5e-324
+lmm_term_replication,ALL,NA,3,-0.1695402749276694,mean fragment_effects / both beta across cell lines (log2); range -0.2405 to -0.1273,-0.24053969026000444,-0.12732505840601874,NA,NA,NA,NA
+lmm_term_replication,ALL,NA,3,-0.10081223215479689,mean fragment_effects / nontemplate beta across cell lines (log2); range -0.1667 to -0.0547,-0.16673122245368663,-0.05468865564143905,NA,NA,NA,NA
+lmm_term_replication,ALL,NA,3,-0.17849759733158052,mean fragment_effects / template beta across cell lines (log2); range -0.2195 to -0.1296,-0.2194554583982044,-0.12963894590696962,NA,NA,NA,NA
+lmm_term_replication,ALL,NA,3,-0.17649221854723882,mean strand_effects / both beta across cell lines (log2); range -0.2487 to -0.1300,-0.2487092438518656,-0.13004783559658736,NA,NA,NA,NA
+lmm_term_replication,ALL,NA,3,-0.14958907702995464,mean strand_effects / nontemplate beta across cell lines (log2); range -0.2115 to -0.0998,-0.21149524318809565,-0.09977976122516748,NA,NA,NA,NA
+lmm_term_replication,ALL,NA,3,-0.116272148874497,mean strand_effects / template beta across cell lines (log2); range -0.1585 to -0.0925,-0.15846752315971319,-0.0924687624757635,NA,NA,NA,NA
+lmm_term_replication,ALL,NA,3,-0.1695402749276694,mean strand_effects / both beta across cell lines (log2); range -0.2405 to -0.1273,-0.24053969026000444,-0.12732505840601874,NA,NA,NA,NA
+lmm_term_replication,ALL,NA,3,-0.10081223215479689,mean strand_effects / nontemplate beta across cell lines (log2); range -0.1667 to -0.0547,-0.16673122245368663,-0.05468865564143905,NA,NA,NA,NA
+lmm_term_replication,ALL,NA,3,-0.17849759733158052,mean strand_effects / template beta across cell lines (log2); range -0.2195 to -0.1296,-0.2194554583982044,-0.12963894590696962,NA,NA,NA,NA

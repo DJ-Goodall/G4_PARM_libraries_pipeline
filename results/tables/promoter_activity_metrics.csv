@@ -1,0 +1,18 @@
+metric,value,note
+n_fragment_promoter_pairs,5153976,fragment-promoter assignments; exceeds the fragment count when a fragment overlaps two promoter windows
+n_fragments_assigned,4648000,fragments assigned to at least one promoter
+frac_fragments_in_promoter,0.800935,fragments inside a promoter window; the analysable set
+frac_fragments_in_enhancer_only,0.00229924,fragments in an EnhA capture region but no promoter window. Measured small: the EnhA panel does NOT explain most of the unassigned fragments
+frac_fragments_in_neither,0.196766,"fragments in neither a promoter window nor an EnhA region: off-target hybridisation capture, expected for a capture library and not a coordinate error"
+n_promoters_with_fragments,30421,promoters with at least one fragment
+frac_promoters_with_fragments,0.993923,coverage of the promoter set
+fragments_per_promoter_median,170,median fragments per promoter; this is the within-promoter sample size the primary statistic rests on
+fragments_per_promoter_q25,120,lower quartile
+fragments_per_promoter_q75,217,upper quartile
+fragments_per_promoter_max,1622,maximum
+min_fragments_per_promoter,3,configured minimum for a promoter to be treated as adequately covered
+frac_promoters_enough_fragments,0.996055,fraction of covered promoters meeting that minimum
+frac_fragments_sense,0.501621,fraction of assignments where the cloned orientation matches the promoter's strand; expected near 0.5 for a randomly oriented library
+promoter_activity_median_HepG2,-1.32273,median promoter activity in HepG2 (mean of its fragment activities)
+promoter_activity_median_K562,-1.72698,median promoter activity in K562 (mean of its fragment activities)
+promoter_activity_median_U2OS,-0.864016,median promoter activity in U2OS (mean of its fragment activities)

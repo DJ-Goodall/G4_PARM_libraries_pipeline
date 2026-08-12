@@ -1,0 +1,11 @@
+metric,value,note
+deepg4_available,TRUE,rule 15 produced scores
+auroc_vs_gc_matched,0.8567,the honest discrimination figure; gate is deepg4.min_auroc
+auroc_vs_unmatched,NA,inflated by GC composition; meaningful only beside the matched value
+auroc_gc_attributable,NA,unmatched minus matched — how much of the apparent discrimination is GC alone; > 0.15 means mostly GC
+gate_passed,TRUE,TRUE if the GC-matched AUROC reaches 0.65; FALSE demotes DeepG4 to a ranking covariate but stops nothing
+spearman_vs_pqsfinder,0.1696,agreement between DeepG4 and pqsfinder; partial agreement is expected of two different methods
+n_pqs_windows,111964,positives
+n_background_matched,18310,GC-matched negatives
+n_background_unmatched,50000,unmatched negatives
+n_with_topology_SUPPL,111964,PQS carrying a G4SP topology call

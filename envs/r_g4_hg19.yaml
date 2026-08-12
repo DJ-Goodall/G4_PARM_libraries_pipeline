@@ -1,0 +1,76 @@
+# R environment for every R rule in this workflow (Linux / macOS / WSL route).
+#
+# On native Windows use envs/install_r_packages.R instead — it installs the same
+# package set into your system R library, which is how the sibling pipelines are
+# run. The two routes are a paired duo: keep them in step. `Rscript
+# envs/install_r_packages.R --check` reports what is missing without installing.
+#
+# Build:
+#   conda env create -f envs/r_g4_hg19.yaml
+#   conda activate r_g4_hg19
+#
+# NOTE ON THE GENOME PACKAGE: this workflow is hg19 only, because the PARM MH4
+# count table is deposited in hg19 and the MPRA fragments are never lifted. The
+# genome is still resolved through `genome_config()` in scripts/_shared/helpers.R
+# from the `genome:` config key rather than hard-coded, so adding hg38 later means
+# adding a package here and a block to the config — not editing scripts.
+name: r_g4_hg19
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - r-base=4.4
+
+  # --- Core data handling -------------------------------------------------
+  - r-data.table                  # the count table is millions of rows; fread/fwrite everywhere
+  - r-dplyr
+  - r-tidyr
+  - r-readr
+  - r-stringr
+  - r-tibble
+  - r-purrr
+  - r-yaml
+  - r-jsonlite
+  - r-R.utils
+
+  # --- Statistics ---------------------------------------------------------
+  - r-lme4                        # within-promoter mixed models (the primary statistic)
+  - r-lmerTest                    # Satterthwaite p-values for those models
+  - r-mgcv                        # GAM smooths for the dose-response panels
+  - r-pROC                        # AUROC for the DeepG4 discrimination check
+  - r-matrixStats
+
+  # --- Plotting -----------------------------------------------------------
+  - r-ggplot2
+  - r-cowplot                     # theme_pub() is built on theme_cowplot()
+  - r-ggrepel
+  - r-ggpubr
+  - r-patchwork
+  - r-scales
+  - r-RColorBrewer
+  - r-viridis
+  - r-hexbin                      # activity scatterplots are dense enough to need it
+  - r-pheatmap
+
+  # --- Bioconductor -------------------------------------------------------
+  - bioconductor-biocgenerics
+  - bioconductor-s4vectors
+  - bioconductor-iranges
+  - bioconductor-genomeinfodb
+  - bioconductor-genomicranges
+  - bioconductor-biostrings
+  - bioconductor-bsgenome
+  - bioconductor-rtracklayer                    # GTF / BED I/O (rule 04)
+  - bioconductor-genomicfeatures
+  - bioconductor-pqsfinder                      # the primary G4 caller
+  - bioconductor-bsgenome.hsapiens.ucsc.hg19    # reference sequence, hg19
+  - bioconductor-txdb.hsapiens.ucsc.hg19.knowngene
+
+  # --- DeepG4 bridge (the CNN itself is an R package from GitHub) ---------
+  - r-reticulate                  # reaches TensorFlow in the tf-new env
+  - r-remotes                     # remotes::install_github("raphaelmourad/DeepG4")
+
+  # --- Utilities ----------------------------------------------------------
+  - r-qpdf                        # optional: combining multi-page PDFs
+  - graphviz                      # snakemake --dag | dot -Tpdf

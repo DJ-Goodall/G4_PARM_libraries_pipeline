@@ -1,0 +1,25 @@
+predictor,cell_line,n,effect_size,effect_label,cohens_d,spearman_rho,p_value,padj
+max_pqs_score,HepG2,3375574,0.2694502930856392,"top decile minus bottom decile, log2 activity (within promoter)",0.17479075683708167,0.047357813702446926,0,0
+max_pqs_score,HepG2,300000,5.111130043106178,GAM effective degrees of freedom (1 = a straight line; > 2 = a shape a line would miss),NA,NA,0,0
+max_pqs_score,K562,3375574,0.26652879052072687,"top decile minus bottom decile, log2 activity (within promoter)",0.16562534546735608,0.04477442092028714,0,0
+max_pqs_score,K562,300000,4.9525888878519355,GAM effective degrees of freedom (1 = a straight line; > 2 = a shape a line would miss),NA,NA,0,0
+max_pqs_score,U2OS,3375574,0.15688050778339607,"top decile minus bottom decile, log2 activity (within promoter)",0.12822062302952872,0.031308154867722045,0,0
+max_pqs_score,U2OS,300000,6.646749098807056,GAM effective degrees of freedom (1 = a straight line; > 2 = a shape a line would miss),NA,NA,0,0
+g4h_max,HepG2,5153976,0.00976251975980158,"top decile minus bottom decile, log2 activity (within promoter)",0.006288977165955125,0.004575019313315282,2.858532859936909e-25,2.9828168973254704e-25
+g4h_max,HepG2,300000,4.511352764745003,GAM effective degrees of freedom (1 = a straight line; > 2 = a shape a line would miss),NA,NA,0,0
+g4h_max,K562,5153976,0.008310353104027252,"top decile minus bottom decile, log2 activity (within promoter)",0.0051634773944836294,0.005888772976016945,9.173799746073547e-41,1.0007781541171142e-40
+g4h_max,K562,300000,5.286063163778995,GAM effective degrees of freedom (1 = a straight line; > 2 = a shape a line would miss),NA,NA,0,0
+g4h_max,U2OS,5153976,0.0026090073980355455,"top decile minus bottom decile, log2 activity (within promoter)",0.0021227270712814283,0.0033390484767193435,3.4435670509956267e-14,3.4435670509956267e-14
+g4h_max,U2OS,300000,5.710496635812043,GAM effective degrees of freedom (1 = a straight line; > 2 = a shape a line would miss),NA,NA,0,0
+deepg4_max_prob_tile,HepG2,5153547,0.35790083300818354,"top decile minus bottom decile, log2 activity (within promoter)",0.2474204589918452,0.06993403753904533,0,0
+deepg4_max_prob_tile,HepG2,300000,6.9529235912429215,GAM effective degrees of freedom (1 = a straight line; > 2 = a shape a line would miss),NA,NA,0,0
+deepg4_max_prob_tile,K562,5153547,0.42300320377716205,"top decile minus bottom decile, log2 activity (within promoter)",0.27954318341487183,0.07799009264774073,0,0
+deepg4_max_prob_tile,K562,300000,6.969342013307333,GAM effective degrees of freedom (1 = a straight line; > 2 = a shape a line would miss),NA,NA,0,0
+deepg4_max_prob_tile,U2OS,5153547,0.1939611367684333,"top decile minus bottom decile, log2 activity (within promoter)",0.16353846207913728,0.034532050804115796,0,0
+deepg4_max_prob_tile,U2OS,300000,6.942573015846152,GAM effective degrees of freedom (1 = a straight line; > 2 = a shape a line would miss),NA,NA,0,0
+n_g4,HepG2,5153976,0.3094497830397004,"top decile minus bottom decile, log2 activity (within promoter)",0.21480897220078374,0.06347600214704839,0,0
+n_g4,HepG2,300000,3.9749249673457174,GAM effective degrees of freedom (1 = a straight line; > 2 = a shape a line would miss),NA,NA,0,0
+n_g4,K562,5153976,0.31673022267352147,"top decile minus bottom decile, log2 activity (within promoter)",0.21051451157000936,0.06025969842186695,0,0
+n_g4,K562,300000,4.800640552564407,GAM effective degrees of freedom (1 = a straight line; > 2 = a shape a line would miss),NA,NA,0,0
+n_g4,U2OS,5153976,0.18046422451086663,"top decile minus bottom decile, log2 activity (within promoter)",0.15536434204628316,0.0414326156429206,0,0
+n_g4,U2OS,300000,5.117559764784616,GAM effective degrees of freedom (1 = a straight line; > 2 = a shape a line would miss),NA,NA,0,0

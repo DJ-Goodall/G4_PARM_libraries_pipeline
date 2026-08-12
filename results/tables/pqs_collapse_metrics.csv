@@ -1,0 +1,11 @@
+metric,value,note
+collapse_enabled,TRUE,overlapping registers collapsed score-first within strand
+n_pqs_raw,111964,PQS before collapsing
+n_pqs_collapsed,111964,PQS after collapsing; one call per physical quadruplex
+frac_removed_as_registers,0,"fraction removed as alternative registers of the same G4; without this, one quadruplex is counted many times"
+n_pqs_plus,56249,collapsed PQS on the plus strand
+n_pqs_minus,55715,collapsed PQS on the minus strand
+pct_plus,50.2385,plus-strand percentage after collapsing
+n_regions_with_pqs,22165,scan regions with at least one collapsed PQS
+pqs_score_median,64,median score after collapsing
+residual_same_strand_overlaps,0,must be 0; a non-zero value means the collapse failed

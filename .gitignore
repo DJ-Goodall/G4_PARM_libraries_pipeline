@@ -1,0 +1,79 @@
+# ---------------------------------------------------------------------------
+# G4_PARM_libraries_pipeline — what stays out of version control
+#
+# The repository tracks the workflow (Snakefile, config, scripts, envs), the
+# hand-curated G4 topology controls, the GEO manifest, the small summary tables
+# and the showcase figures under docs/. Everything else is either regenerable
+# by running the pipeline or downloadable from a public archive.
+# ---------------------------------------------------------------------------
+
+# --- Machine-specific path overlay (template: config.local.example.yaml) ----
+config/config.local.yaml
+
+# Merged config the Snakefile regenerates on every run and every rule reads.
+config/config.effective.yaml
+
+# --- Regenerable pipeline state --------------------------------------------
+cache/
+logs/
+.snakemake/
+
+# --- Public inputs: fetch with scripts/01_download_data.sh (or .ps1) -------
+# MH4 raw count table (~190 MB) and reference annotation (GENCODE hg19 GTF,
+# FANTOM5, G4-seq / BG4 peak sets).
+data/raw/
+data/reference/*
+!data/reference/geo/
+data/reference/geo/*
+!data/reference/geo/.gitkeep
+# G4ShapePredictor upstream clone
+external/
+
+# --- Outputs ---------------------------------------------------------------
+# results/figures/ is excluded wholesale (PDF+PNG, large per full run);
+# representative PNGs live in docs/figures/ instead. Under results/tables/
+# only the small summary tables are tracked — the large per-fragment and
+# per-PQS catalogues are not.
+/results/*
+!/results/tables/
+/results/tables/*
+# Re-included BY PATTERN rather than by name. An explicit per-file list drifts:
+# the previous version of this block named three tables no rule has ever written
+# (pqs_summary_metrics.csv, g4sp_topology_composition.csv,
+# experimental_g4_overlap_summary.csv) while silently excluding several that exist.
+# Every QC metrics table and every statistical test table matches one of these
+# patterns by naming convention, so a new rule's summary is tracked automatically.
+# The large per-fragment and per-PQS catalogues are all *.tsv.gz and are therefore
+# still excluded — the pattern only re-includes .csv/.tsv.
+!/results/tables/*_metrics.csv
+!/results/tables/*_tests.csv
+!/results/tables/*_lmm.csv
+# Named individually: small tables whose names do not fit the conventions above.
+!/results/tables/session_info.txt
+!/results/tables/schema.tsv
+!/results/tables/input_column_summary.csv
+!/results/tables/normalization_arm_comparison.csv
+!/results/tables/normalization_pseudocounts.csv
+!/results/tables/promoter_filter_waterfall.csv
+!/results/tables/promoter_source_concordance.csv
+!/results/tables/replicate_correlations.csv
+!/results/tables/cross_cell_activity_correlation.csv
+!/results/tables/g4hunter_threshold_calibration.tsv
+!/results/tables/topology_precision_sweep.csv
+!/results/tables/g4sp_control_benchmark.csv
+!/results/tables/control_benchmark_by_precision.csv
+# NOT tracked, deliberately, though they are .csv: g4sp_topology.csv is one row per
+# PQS (~112,000 rows with sequences) and is a catalogue, not a summary.
+
+# --- Language / editor cruft ----------------------------------------------
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini

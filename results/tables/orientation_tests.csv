@@ -1,0 +1,22 @@
+test,cell_line,stratum,n,effect_size,effect_label,cohens_dz,conf_low,conf_high,p_value,padj
+oriented_delta_vs_zero,HepG2,single_strand_g4,2534,0.09968763456495075,"median (non-template minus template) activity, same sequence (log2)",0.08633278967833019,0.07327561946959298,0.19376759695044554,5.502877758007116e-6,1.1168025896624348e-4
+oriented_delta_vs_zero,HepG2,no_g4_random_sign,1604,0,"the matched null — same statistic, random signs, no G4 (log2)",0.02997978263759865,NA,NA,0.33237756659260315,0.42611102536544193
+g4_vs_no_g4_orientation,HepG2,single_strand_g4_vs_null,2534,0.09968763456495075,"median oriented delta, G4 intervals minus G4-free intervals (log2)",NA,NA,NA,0.033033728324296,0.115618049135036
+raw_delta_by_g4_strand,HepG2,g4_on_plus,1241,0.04582283948758603,"median activity(cloned +) - activity(cloned -), unsigned (log2)",0.05904334217194752,NA,NA,0.04740573971062493,0.13348079302150617
+raw_delta_by_g4_strand,HepG2,g4_on_minus,1293,-0.17525730615956014,"median activity(cloned +) - activity(cloned -), unsigned (log2)",-0.11120787204531281,NA,NA,1.0636215139642237e-5,1.1168025896624348e-4
+raw_delta_by_g4_strand,HepG2,no_g4,1604,0,"median activity(cloned +) - activity(cloned -), unsigned (log2)",-0.011068421582699538,NA,NA,0.6035249851955433,0.6035249851955433
+raw_delta_by_g4_strand,HepG2,g4_on_both,1072,0,"median activity(cloned +) - activity(cloned -), unsigned (log2)",0.018646380199430813,NA,NA,0.34494702053392917,0.42611102536544193
+oriented_delta_vs_zero,K562,single_strand_g4,2534,0.02692659943934346,"median (non-template minus template) activity, same sequence (log2)",0.03873009793120822,-3.120823090380141e-4,0.10826592018654396,0.11649241667937524,0.24463407502668802
+oriented_delta_vs_zero,K562,no_g4_random_sign,1604,0.055990094388455036,"the matched null — same statistic, random signs, no G4 (log2)",0.07324959112175555,NA,NA,0.01058501555388874,0.04445706532633271
+g4_vs_no_g4_orientation,K562,single_strand_g4_vs_null,2534,-0.029063494949111576,"median oriented delta, G4 intervals minus G4-free intervals (log2)",NA,NA,NA,0.3129974994498219,0.42611102536544193
+raw_delta_by_g4_strand,K562,g4_on_plus,1241,0.021876162016240208,"median activity(cloned +) - activity(cloned -), unsigned (log2)",0.03981520035978995,NA,NA,0.4394908749078006,0.4778342124619037
+raw_delta_by_g4_strand,K562,g4_on_minus,1293,-0.040483564079920153,"median activity(cloned +) - activity(cloned -), unsigned (log2)",-0.0377059692150185,NA,NA,0.15239981885051926,0.2909451087146277
+raw_delta_by_g4_strand,K562,no_g4,1604,0.015486176024744891,"median activity(cloned +) - activity(cloned -), unsigned (log2)",0.020821942619226035,NA,NA,0.32715636481417565,0.42611102536544193
+raw_delta_by_g4_strand,K562,g4_on_both,1072,0.11172031752920414,"median activity(cloned +) - activity(cloned -), unsigned (log2)",0.03050505633566662,NA,NA,0.0975835903875483,0.22769504423761272
+oriented_delta_vs_zero,U2OS,single_strand_g4,2534,0,"median (non-template minus template) activity, same sequence (log2)",0.05777199101180899,0.0264735014764233,0.1360761616064363,0.003347932351032553,0.023435526457227872
+oriented_delta_vs_zero,U2OS,no_g4_random_sign,1604,0,"the matched null — same statistic, random signs, no G4 (log2)",0.04433546072495711,NA,NA,0.2289484958273255,0.3698398778749104
+g4_vs_no_g4_orientation,U2OS,single_strand_g4_vs_null,2534,0,"median oriented delta, G4 intervals minus G4-free intervals (log2)",NA,NA,NA,0.41488993565891946,0.4778342124619037
+raw_delta_by_g4_strand,U2OS,g4_on_plus,1241,0,"median activity(cloned +) - activity(cloned -), unsigned (log2)",0.044882382826660926,NA,NA,0.19421551356129846,0.3398771487322723
+raw_delta_by_g4_strand,U2OS,g4_on_minus,1293,-0.04406931900560607,"median activity(cloned +) - activity(cloned -), unsigned (log2)",-0.06934044247133529,NA,NA,0.007007991806139354,0.03679195698223161
+raw_delta_by_g4_strand,U2OS,no_g4,1604,0,"median activity(cloned +) - activity(cloned -), unsigned (log2)",0.04283485367699706,NA,NA,0.05084982591295473,0.13348079302150617
+raw_delta_by_g4_strand,U2OS,g4_on_both,1072,0,"median activity(cloned +) - activity(cloned -), unsigned (log2)",0.02405779078952434,NA,NA,0.45508020234467017,0.4778342124619037
